@@ -49,6 +49,12 @@ przyspieszyć orientację w kodzie — szybko znaleźć punkty wejścia (np. API
   - Interfejs magazynu:
     - `GameStore` — abstrakcja (metody `team_games_before`, `h2h_games_before`) — implementowana przez `SQLiteGameStore`.
 
+- `app/generator_syntetic_data.py` — generator danych syntetycznych oparty o pojedynczy `base_record`.
+  - Plik zawiera przykładowy kontrakt `base_record` oraz prostą walidację w klasie
+    `SyntheticMatchGeneratorV2`. Kluczowe jest określenie kontraktu (pól i typów)
+    oraz projektu implementacji — zespół powinien dostarczyć rekordy zgodne z tym
+    kontraktem (szczegóły są w docstringu i w `BASE_RECORD_SCHEMA`).
+
 ## Pliki danych (w katalogu root projektu)
 - `hockey.sqlite` — przykładowa baza SQLite (jeśli jest dodana do repozytorium). Służy do testów local fetch/store.
 - `nhl_2023.parquet` — przykładowy dataset Parquet wygenerowany przez `build_dataset`.
